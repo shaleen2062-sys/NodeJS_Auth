@@ -1,4 +1,5 @@
 require("dotenv").config();
+console.log(process.env.JWT_SECRET);
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -8,6 +9,7 @@ const app = express();
 app.use(express.json());
 
 const dns = require("dns");
+const authController = require("./controller/authController");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 mongoose
@@ -15,7 +17,7 @@ mongoose
   .then(() => console.log("Connected to MongoDB"))
   .catch((error) => console.error("MongoDB connection error:", error));
 
-app.get("/api/professionals", async (req, res) => {
+const getProfessional =  async (req, res) => {
   try {
     const professionals = await Professional.find();
     res.status(200).json(professionals);
@@ -23,7 +25,13 @@ app.get("/api/professionals", async (req, res) => {
     console.error(error);
     res.status(500).json({ message: error.message || "Something went wrong" });
   }
-});
+};
+
+app.get("/api/professionals", getProfessional);
+
+app.post("/api/register", authController.register);
+
+app.post("/api/login",authController.login);
 
 app.get("/api/professionals/:id", async (req, res) => {
   try {

@@ -3,7 +3,7 @@
  *
  * This is NOT a unit-test framework — it's a plain Node script that calls the
  * real running server the same way Postman or a frontend would, then checks the
- * responses. Great for learning what each endpoint actually returns.
+ * responses. Great for learning what each endpoint actually returns. 
  *
  * HOW TO RUN:
  *   1. Start the server in one terminal:   npm run dev   (or: npm start)
